@@ -1,0 +1,5 @@
+nohup: ignoring input
+  File "/data/data/com.termux/files/home/cornerprobet/generate_and_upload.py", line 30
+    "generated_at": datetime.utcnow().isoformat()
+    ^^^^^^^^^^^^^^
+SyntaxError: illegal target for annotation
