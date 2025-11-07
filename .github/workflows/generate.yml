@@ -1,3 +1,47 @@
+name: Gerar Predictions
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '0 * * * *'  # roda a cada hora, ajuste se quiser
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checar repositório
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+          pip install --upgrade pip
+          pip install -r requirements.txt || echo "Sem requirements.txt, continue"
+
+      - name: Rodar script de geração
+        run: |
+          source venv/bin/activate
+          python generate_and_upload.py
+
+      - name: Commit e push das alterações
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add predictions.json
+          git commit -m "Atualização automática das predictions" || echo "Nenhuma mudança para commitar"
+          git push origin main
+git add .github/workflows/generate.yml
+git commit -m "Adiciona workflow de geração automática"
+git push origin main
 name: Scheduled Predictions
 on:
   schedule:
