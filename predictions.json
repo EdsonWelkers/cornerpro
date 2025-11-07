@@ -3,12 +3,12 @@
     "match_id": 1,
     "prediction": "home_win",
     "confidence": 0.62,
-    "generated_at": "2025-11-07T07:45:25.422663+00:00"
+    "generated_at": "2025-11-07T17:28:47.236214+00:00"
   },
   {
     "match_id": 2,
     "prediction": "away_win",
     "confidence": 0.62,
-    "generated_at": "2025-11-07T07:45:25.422679+00:00"
+    "generated_at": "2025-11-07T17:28:47.236237+00:00"
   }
 ]
